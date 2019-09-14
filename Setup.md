@@ -1,3 +1,4 @@
+## 使用方式
 SPicturePicker 的所有功能提供, 均通过 **Manager** 对外提供, 其具体的功能选项通过 **Config** 来配置
 
 功能 | Manager | Config
