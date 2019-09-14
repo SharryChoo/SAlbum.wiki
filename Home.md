@@ -1,5 +1,5 @@
 ## SPicturePicker
-SPicturePicker 是 Android 端用于解决开发过程中图像视频选取与录制的框架.
+SPicturePicker 是用于在 Android 端快捷的进行图像视频选取与录制的框架.
 
 ## 功能支持
 - **图片的选取**
