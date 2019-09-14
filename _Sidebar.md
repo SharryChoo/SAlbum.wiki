@@ -5,5 +5,5 @@
   - [数据源的获取](https://github.com/SharryChoo/SPicturePicker/wiki/Design-DataSource)
   - [共享元素的实现](https://github.com/SharryChoo/SPicturePicker/wiki/Design-SharedElement)
   - [相机功能的实现](https://github.com/SharryChoo/SPicturePicker/wiki/Design-Camera)
-  - [音视频录制](https://github.com/SharryChoo/SPicturePicker/wiki/Design-Camera)
+  - [音视频录制](https://github.com/SharryChoo/SPicturePicker/wiki/Design-MediaRecord)
 - [其他](https://github.com/SharryChoo/SPicturePicker/wiki/Other)
