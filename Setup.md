@@ -17,7 +17,7 @@ Add it in your **module build.gradle** at the end of repositories
 dependencies {
     ...
     // SPicturePicker dependencies
-    implementation 'com.github.SharryChoo:SPicturePicker:+'
+    implementation 'com.github.SharryChoo:SAlbum:+'
     // Core dependencies
     api "com.github.SharryChoo:SToolbar:+"
     api "com.github.SharryChoo.SMedia:lib-media-recorder:+"
