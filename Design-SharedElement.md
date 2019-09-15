@@ -80,3 +80,39 @@ static Animator createSharedElementExitAnimator(@Nullable ImageView target, Boun
 }
 ```
 上述代码仅为动画拼装的整体思路, 更多细节请[查看源码](https://github.com/SharryChoo/SPicturePicker/blob/release/lib-picturepicker/src/main/utils/com/sharry/lib/picturepicker/SharedElementHelper.java)
+
+### 解决系统共享元素无法处理的问题
+在分析共享元素开始位置便给出了一个自定义共享元素的理由, 那就是**系统共享元素无法在页面 B 退场时动态的找寻页面 A 的共享目标**, 因此这个 问题转化为如何动态的找寻页面 A 的共享目标呢?
+- 这里我们不妨考虑一下页面 A 与页面 B 是如何建立关联的呢? 它们之间唯一的关联便为使用的是同一个数据集合, 因此当页面 B 滑动到 position2 时, 它需要和页面 A 的 position2 的 View 进行共享
+
+因此我们只需要获取到页面 A 上 position2 控件的位置和大小, 就可以进行退回共享了, 可以看到关键点在于如何计算 A 页面 position2 的位置与大小, 可以想到的方案如下
+- 根据页面 A 传入页面 B 的共享元素入场动画控件的位置 position1, 再根据页面 B 滑动后的位置 position2 动态的算出页面 A position2 的位置
+- 在页面 A 的 RecyclerView Layout 结束之后, 保存所有展示在屏幕上的 RecycleItem 的位置到静态数据缓存中, 页面 B 以 position2 为 
+ key 在缓存中查找对应的 value, 若命中则执行共享元素退出动画, 若未命中则说明页面 A 上没有可与之共享的元素
+
+这里笔者采取了方案二, 因为方案一想要根据 position1 计算出 position2 的位置必须要清楚页面 A 的布局, 如此一来页面 B 就要严重的依赖页面 A 的布局了, 若页面 A 布局变更了, 对应的算法势必要进行相应的修改, 维护成本过高, 因此这里采用了方案二, 获取页面 A 展示控件信息的实际如下
+```
+class PikerItemDecoration extends RecyclerView.ItemDecoration {
+
+    private final boolean cameraSupport;
+
+    PikerItemDecoration(boolean cameraSupport) {
+        this.cameraSupport = cameraSupport;
+    }
+
+    @Override
+    public void onDraw(@NonNull Canvas c, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
+        super.onDraw(c, parent, state);
+        // Cache view bounds.
+        SharedElementHelper.CACHES.clear();
+        for (int i = 0; i < parent.getChildCount(); i++) {
+            View child = parent.getChildAt(i);
+            int adapterPosition = parent.getChildAdapterPosition(child) + (cameraSupport ? -1 : 0);
+            SharedElementHelper.CACHES.put(adapterPosition, SharedElementHelper.Bounds.parseFrom(
+                    child, adapterPosition));
+        }
+    }
+
+}
+```
+RecyclerView 的 ItemDecoration 即为一个天然的 hook 点, onDraw 方法的调用可以保证视图已经 layout 完毕了, 不会存在获取不到宽高的情况, 有了这个静态集合, 页面 B 就可以方便的找寻到页面 A 可与之进行退出共享的位置了
