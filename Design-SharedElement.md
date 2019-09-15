@@ -90,7 +90,9 @@ static Animator createSharedElementExitAnimator(@Nullable ImageView target, Boun
 - 在页面 A 的 RecyclerView Layout 结束之后, 保存所有展示在屏幕上的 RecycleItem 的位置到静态数据缓存中, 页面 B 以 position2 为 
  key 在缓存中查找对应的 value, 若命中则执行共享元素退出动画, 若未命中则说明页面 A 上没有可与之共享的元素
 
-这里笔者采取了方案二, 因为方案一想要根据 position1 计算出 position2 的位置必须要清楚页面 A 的布局, 如此一来页面 B 就要严重的依赖页面 A 的布局了, 若页面 A 布局变更了, 对应的算法势必要进行相应的修改, 维护成本过高, 因此这里采用了方案二, 获取页面 A 展示控件信息的实际如下
+这里笔者采取了方案二, 因为方案一想要根据 position1 计算出 position2 的位置必须要清楚页面 A 的布局, 如此一来页面 B 就要严重的依赖页面 A 的布局了, 若页面 A 布局变更了, 对应的算法势必要进行相应的修改, 维护成本过高
+
+因此这里采用了方案二, 获取页面 A 展示控件信息的时机如下
 ```
 class PikerItemDecoration extends RecyclerView.ItemDecoration {
 
