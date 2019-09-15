@@ -1,5 +1,5 @@
-## SPicturePicker
-SPicturePicker 是用于在 Android 端进行图像视频选取与录制的框架.
+## SAlbum
+SAlbum 是用于在 Android 端用于图像的**选取、裁剪、拍摄和短视频录制**等功能的**图库框架**.
 
 ## 功能支持
 - **图片的选取**
