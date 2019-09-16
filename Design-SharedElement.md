@@ -8,7 +8,7 @@
 - 页面 B 的操作: 页面 B 中进行了滑动操作, 此时展示在屏幕上的是 Bn
 - 退场动画: 页面 B 中的元素 Bn 找寻页面 A 中的 An 进行共享
 
-![SharedELement](https://i.loli.net/2019/09/15/tfh1QSxkJuEAsBV.gif)
+![SharedELement](https://raw.githubusercontent.com/SharryChoo/SAlbum/release/assert/SharedElement.gif)
 
 **很显然系统共享元素无法实现上述的效果**, 因此需要我们进行自定义实现
 
