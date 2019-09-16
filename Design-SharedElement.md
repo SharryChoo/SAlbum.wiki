@@ -78,7 +78,7 @@ static Animator createSharedElementExitAnimator(@Nullable ImageView target, Boun
     return exitAnimators;
 }
 ```
-上述代码仅为动画拼装的整体思路, 更多细节请[查看源码](https://github.com/SharryChoo/SPicturePicker/blob/release/lib-album/src/main/utils/com/sharry/lib/album/SharedElementHelper.java)
+上述代码仅为动画拼装的整体思路, 更多细节请[查看源码](https://github.com/SharryChoo/SAlbum/blob/release/lib-album/src/main/utils/com/sharry/lib/album/SharedElementHelper.java)
 
 ### 解决系统共享元素无法处理的问题
 在分析共享元素开始位置便给出了一个自定义共享元素的理由, 那就是**系统共享元素无法在页面 B 退场时动态的找寻页面 A 的共享目标**, 因此这个 问题转化为如何动态的找寻页面 A 的共享目标呢?
