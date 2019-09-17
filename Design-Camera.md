@@ -14,7 +14,7 @@
 - 关于为何使用此种算法, 请点击[查看博文](https://sharrychoo.github.io/blog/2019/08/17/opengl-es-2.0-practice-camera-size-choose-and-rotation.html)
 
 #### 2. 预览数据的加工
-相机输出的外部纹理 SurfaceTexture 是无法直接在其之上进行添加水印操作的, 因此笔者采取了先将 SurfaceTexture 绘制到带有纹理附件 FBO, 然后在 FBO 上进行水印与滤镜操作之后再输出到屏幕上的方式, 解决了这个问题, 关于水印的 Renderer 源码中提供了一个 [Sample](https://github.com/SharryChoo/SPicturePicker/blob/release/app/src/main/java/sharry/demo/picturepicker/WatermarkPreviewerRenderer.java)
+相机输出的外部纹理 SurfaceTexture 是无法直接在其之上进行添加水印操作的, 因此笔者采取了先将 SurfaceTexture 绘制到带有纹理附件 FBO, 然后在 FBO 上进行水印与滤镜操作之后再输出到屏幕上的方式, 解决了这个问题, 关于水印的 Renderer 源码中提供了一个 [Sample](https://github.com/SharryChoo/SAlbum/blob/release/app/src/main/java/com/sharry/app/salbum/WatermarkPreviewerRenderer.java)
 
 #### 3. 预览数据的渲染
 数据的渲染采取了 TextureView + OpenGL ES 的方式进行, 关于 TextureView 子线程 EGL 环境的搭建与渲染请查看[这篇博文](https://sharrychoo.github.io/blog/2019/08/18/opengl-es-2.0-practice-camera-surface-texture-renderer.html) 
