@@ -11,7 +11,7 @@
 为了提供不同场景的拍摄与录制需求, 提供了 1:1, 4:3, 16:9 等预览尺寸的选取, 并且每种尺寸均可以通过 CenterCrop 算法缩放至全屏大小
 
 关于相机尺寸的选取, 笔者通过的算法是在指定尺寸的情况下, 选取该尺寸集合中与 View 控件大小相当的
-- 关于为何使用此种算法, 请点击[查看博文](https://sharrychoo.github.io/blog/2019/08/17/opengl-es-2.0-practice-camera-size-choose-and-rotation.html)
+- 关于为何使用此种算法, 请点击[查看详情](https://sharrychoo.github.io/blog/2019/08/17/opengl-es-2.0-practice-camera-size-choose-and-rotation.html)
 
 #### 2. 预览数据的加工
 相机输出的外部纹理 SurfaceTexture 是无法直接在其之上进行添加水印操作的, 因此笔者采取了先将 SurfaceTexture 绘制到带有纹理附件 FBO, 然后在 FBO 上进行水印与滤镜操作之后再输出到屏幕上的方式, 解决了这个问题, 关于水印的 Renderer 源码中提供了一个 [Sample](https://github.com/SharryChoo/SAlbum/blob/release/app/src/main/java/com/sharry/app/salbum/WatermarkPreviewerRenderer.java)
