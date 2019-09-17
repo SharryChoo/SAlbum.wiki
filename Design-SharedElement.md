@@ -45,7 +45,7 @@ static Animator createSharedElementEnterAnimator(View target, Bounds data) {
 ### 退场动画
 退场动画想使用如同入场动画一般直接缩放的方式, 就很难满足效果需求了, 因为此时**页面 B 的共享元素是查看大图的状态, 从 fitCenter 到 centerCrop 势必会随着动画的进行出现形变, 很容易被人眼察觉, 因此想要完成退场动画需要从两个维度进行考量**
 - 尺寸缩放动画
-- 根据尺寸实时进行 CenterCrop 的动画
+- 从 fitCenter 到 CenterCrop 的矩阵动画
 ```
 /**
  * Create exit animator for PictureWatcher.
@@ -64,7 +64,7 @@ static Animator createSharedElementExitAnimator(@Nullable ImageView target, Boun
     AnimatorSet exitAnimators = new AnimatorSet();
     // 1. 设置尺寸动画 ChangeBounds
     AnimatorSet boundsAnim = getBoundsChangedAnim(target, data);
-    // 2. 设置缩放动画
+    // 2. 设置矩阵动画
     final ObjectAnimator matrixAnim = ObjectAnimator.ofObject(target, ANIMATED_IMAGE_MATRIX_PROPERTY,
             new MatrixEvaluator(),
             target.getImageMatrix(),
