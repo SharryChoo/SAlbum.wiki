@@ -25,6 +25,8 @@ SAlbum 是对 Android 端提供 **图片的选取、裁剪、拍摄和短视频�
   - 考虑到依赖体积, 使用系统提供的 VideoView 实现
 
 ## 效果展示
+下载体验 [Demo](https://raw.githubusercontent.com/SharryChoo/SAlbum/release/assert/SAlbum-1.0.0.apk)
+
 ### 资源选取
 ![资源选取](https://raw.githubusercontent.com/SharryChoo/SAlbum/release/assert/PicturePicker.jpg)
 
