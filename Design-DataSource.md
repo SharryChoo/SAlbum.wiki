@@ -64,27 +64,27 @@ Query 的构建方式与图片基本一致, 不同的是**视频缩略图的获�
 这里采取了 **并发编程的思路**, 通过提升单位时间内 CPU 和 I/O 的利用率来降低来延迟
 ```
  /*
-    key 为图片所在文件夹的绝对路径
-    values 为 FolderModel 的对象
-  */
- ConcurrentHashMap<String, FolderModel> folders = new ConcurrentHashMap<>(16);
- // 创建计数器
- CountDownLatch latch = new CountDownLatch(supportVideo ? 2 : 1);
- // 获取图片数据
- PICKER_EXECUTOR.execute(new PictureFetchRunnable(context, supportGif, folders, folderAll, latch));
- // 获取视频数据
- if (supportVideo) {
-     PICKER_EXECUTOR.execute(new VideoFetchRunnable(context, folders, folderAll, latch));
- }
- // 等待执行结束
- try {
-     latch.await();
- } catch (InterruptedException e) {
-     // ignore.
- } finally {
-     // 注入数据
-     folderModels.addAll(folders.values());
-     // 回调完成
-     callback.onFetched(folderModels);
- }
+   key 为图片所在文件夹的绝对路径
+   values 为 FolderModel 的对象
+ */
+ConcurrentHashMap<String, FolderModel> folders = new ConcurrentHashMap<>(16);
+// 等待执行结束
+try {
+    // 创建计数器
+    CountDownLatch latch = new CountDownLatch(supportVideo ? 2 : 1);
+    // 获取图片数据
+    mFetchPictureFuture = FETCH_EXECUTOR.submit(new PictureFetchRunnable(context, supportGif, folders, folderAll, latch));
+    // 获取视频数据
+    if (supportVideo) {
+        mFetchVideoFuture = FETCH_EXECUTOR.submit(new VideoFetchRunnable(context, folders, folderAll, latch));
+    }
+    latch.await();
+} catch (InterruptedException e) {
+    // ignore.
+} finally {
+    // 注入数据
+    folderModels.addAll(folders.values());
+    // 回调完成
+    callback.onFetched(folderModels);
+}
 ```
