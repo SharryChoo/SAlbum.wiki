@@ -3,26 +3,15 @@
 - SAlbum 支持 API Level 19 或以上的平台
 
 ### 安装引入
-Dependency | Version
----|---
-SAlbum | [![](https://jitpack.io/v/SharryChoo/SAlbum.svg)](https://jitpack.io/#SharryChoo/SAlbum)
-SToolbar | [![](https://jitpack.io/v/SharryChoo/SToolbar.svg)](https://jitpack.io/#SharryChoo/SToolbar)
-SMedia:lib-media-recorder | [![](https://jitpack.io/v/SharryChoo/SMedia.svg)](https://jitpack.io/#SharryChoo/SMedia)
-SMedia:lib-media-scamera | [![](https://jitpack.io/v/SharryChoo/SMedia.svg)](https://jitpack.io/#SharryChoo/SMedia)
-SMedia:lib-media-opengles | [![](https://jitpack.io/v/SharryChoo/SMedia.svg)](https://jitpack.io/#SharryChoo/SMedia)
+![SAlbum version](https://jitpack.io/v/SharryChoo/SAlbum.svg)
 
 #### Step 1
 Add it in your **module build.gradle** at the end of repositories
 ```
 dependencies {
     ...
-    // SPicturePicker dependencies
+    // SAlbum dependencies
     implementation 'com.github.SharryChoo:SAlbum:+'
-    // Core dependencies
-    api "com.github.SharryChoo:SToolbar:+"
-    api "com.github.SharryChoo.SMedia:lib-media-recorder:+"
-    api "com.github.SharryChoo.SMedia:lib-scamera:+"
-    api "com.github.SharryChoo.SMedia:lib-opengles:+"
      
     // Android dependencies
     implementation "androidx.constraintlayout:constraintlayout:+"
