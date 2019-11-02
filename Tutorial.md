@@ -8,7 +8,7 @@ SPicturePicker 的所有功能提供, 均通过 **Manager** 对外提供, 其具
 拍摄/录像 | TakerManager | TakerConfig
 裁剪 | CropperManager | CropperConfig
 
-## 选取
+## 一. 选取
 ```
 PickerManager.with(context)
         // 设置选择配置文件
@@ -84,7 +84,7 @@ PickerManager.with(context)
 - 关于裁剪
   - 在 PickerConfig 中传入裁剪的配置, 则意为开启裁剪的功能
 
-## 浏览
+## 二. 浏览
 浏览的功能与选取类似, 打开图片选择器时, 会根据 PickerConfig 自动生成浏览的配置, 若想在外界单独使用图片浏览的功能, 可以通过以下方式
 ```
 WatcherManager.with(context)
@@ -117,7 +117,7 @@ WatcherManager.with(context)
 - 当 threshold > 0 时, 表示需要为图片浏览添加图片选择功能, 反之仅做图片查看使用
 
 
-## 拍摄
+## 三. 拍摄
 相机的使用与浏览类似, 可以集成在 Picker 中使用, 也可以单独使用
 ```
 TakerManager.with(context)
@@ -180,7 +180,7 @@ public Builder setRenderer(@NonNull Class<? extends IPreviewer.Renderer> rendere
 ```
 传入渲染器实现的 class 文件, 需要保证提供一个参数为 Context 的构造方法, 否则在构建 TakerConfig 时会出现异常
 
-## 裁剪
+## 四. 裁剪
 ```
 CropperManager.with(context)
         .setConfig(
