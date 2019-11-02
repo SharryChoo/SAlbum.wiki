@@ -11,7 +11,7 @@ SPicturePicker 的所有功能提供, 均通过 **Manager** 对外提供, 其具
 ## 一. 选取
 ```
 PickerManager.with(context)
-        // 设置选择配置文件
+        // 注入配置
         .setPickerConfig(
                 PickerConfig.Builder()
                         // Toolbar 背景设置
