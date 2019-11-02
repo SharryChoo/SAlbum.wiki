@@ -14,18 +14,6 @@ PickerManager.with(context)
         // 设置选择配置文件
         .setPickerConfig(
                 PickerConfig.Builder()
-                        // 阈值
-                        .setThreshold(etAlbumThreshold.text.toString().toInt())
-                        // 每行展示的数量
-                        .setSpanCount(etSpanCount.text.toString().toInt())
-                        // 是否开启 Toolbar Behavior 动画
-                        .isToolbarScrollable(cbAnimation.isChecked)
-                        // 是否开启 Fab Behavior 动画
-                        .isFabScrollable(cbAnimation.isChecked)
-                        // 是否选择 GIF 图
-                        .isPickGif(cbGif.isChecked)
-                        // 是否选择视频
-                        .isPickVideo(cbVideo.isChecked)
                         // Toolbar 背景设置
                         .setToolbarBackgroundColor(
                                 ContextCompat.getColor(this, R.color.colorPrimary)
@@ -43,6 +31,18 @@ PickerManager.with(context)
                         .setPickerItemBackgroundColor(
                                 ContextCompat.getColor(this, android.R.color.white)
                         )
+                        // 阈值
+                        .setThreshold(etAlbumThreshold.text.toString().toInt())
+                        // 每行展示的数量
+                        .setSpanCount(etSpanCount.text.toString().toInt())
+                        // 是否开启 Toolbar Behavior 动画
+                        .isToolbarScrollable(cbAnimation.isChecked)
+                        // 是否开启 Fab Behavior 动画
+                        .isFabScrollable(cbAnimation.isChecked)
+                        // 是否选择 GIF 图
+                        .isPickGif(cbGif.isChecked)
+                        // 是否选择视频
+                        .isPickVideo(cbVideo.isChecked)
                         // 注入用户已选中的图片集合
                         .setUserPickedSet(mPickedSet)
                         // 设置相机配置, 非 null 说明支持相机(拍摄/录制)
