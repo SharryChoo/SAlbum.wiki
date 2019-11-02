@@ -58,26 +58,19 @@ PickerManager.with(context)
         // 加载框架注入
         .setLoaderEngine(
                 object : ILoaderEngine {
-                    /**
-                     * 加载图片
-                     */
-                    override fun loadPicture(context: Context, uri: String, imageView: ImageView) {
-                        // 保证为静态图
-                        Glide.with(context).asBitmap().load(uri).into(imageView)
+                    override fun loadPicture(context: Context, mediaMeta: MediaMeta, imageView: ImageView) {
+                        // Android 10 以后, 需要使用 URI 进行加载
+                        Glide.with(context).asBitmap().load(mediaMeta.contentUri).into(imageView)
                     }
-                    /**
-                     * 加载动态图
-                     */
-                    override fun loadGif(context: Context, uri: String, imageView: ImageView) {
-                        // 保证为 GIF 图
-                        Glide.with(context).asGif().load(uri).into(imageView)
+
+                    override fun loadGif(context: Context, mediaMeta: MediaMeta, imageView: ImageView) {
+                        // Android 10 以后, 需要使用 URI 进行加载
+                        Glide.with(context).asGif().load(mediaMeta.contentUri).into(imageView)
                     }
-                    /**
-                     * 加载视频缩略图
-                     */
-                    override fun loadVideoThumbnails(context: Context, uri: String, thumbnailPath: String?, imageView: ImageView) {
-                        // Glide 可直接加载视频 uri 获取第一帧
-                        Glide.with(context).asBitmap().load(uri).into(imageView)
+
+                    override fun loadVideoThumbnails(context: Context, mediaMeta: MediaMeta, imageView: ImageView) {
+                        // Android 10 以后, 需要使用 URI 进行加载
+                        Glide.with(context).asBitmap().load(mediaMeta.contentUri).into(imageView)
                     }
                 }
         )
